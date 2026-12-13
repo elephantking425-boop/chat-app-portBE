@@ -10,12 +10,12 @@ const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const app_module_1 = require("./app.module");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
+    app.set('trust proxy', 1);
     app.setGlobalPrefix('api');
     app.use((0, cookie_parser_1.default)());
     app.useGlobalPipes(new common_1.ValidationPipe({ whitelist: true, transform: true }));
     app.enableCors({ origin: process.env.CLIENT_URL, credentials: true });
     await app.listen(process.env.PORT || 3001);
-    console.log('Server running on port ' + (process.env.PORT || 3001));
 }
 bootstrap();
 //# sourceMappingURL=main.js.map

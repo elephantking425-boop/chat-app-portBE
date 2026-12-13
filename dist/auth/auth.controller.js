@@ -43,11 +43,10 @@ __decorate([
     (0, class_validator_1.MinLength)(8),
     __metadata("design:type", String)
 ], PasswordDto.prototype, "next", void 0);
-const cookie = () => ({
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-});
+const cookie = () => {
+    const prod = process.env.NODE_ENV === 'production';
+    return { httpOnly: true, secure: prod, sameSite: prod ? 'none' : 'lax' };
+};
 let AuthController = class AuthController {
     auth;
     constructor(auth) {

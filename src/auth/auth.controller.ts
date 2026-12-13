@@ -15,11 +15,10 @@ class PasswordDto {
   @IsString() @MinLength(8) next!: string;
 }
 
-const cookie = () => ({
-  httpOnly: true,
-  sameSite: 'lax' as const,
-  secure: process.env.NODE_ENV === 'production',
-});
+const cookie = () => {
+  const prod = process.env.NODE_ENV === 'production';
+  return { httpOnly: true, secure: prod, sameSite: prod ? ('none' as const) : ('lax' as const) };
+};
 
 @Controller('auth')
 export class AuthController {
