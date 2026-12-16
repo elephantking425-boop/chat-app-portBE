@@ -18,27 +18,27 @@ export declare class ComplaintsService {
         key: string;
         emailed: boolean;
     }>;
-    findAll(): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Complaint, {}, import("mongoose").DefaultSchemaOptions> & Complaint & {
+    findAll(): Promise<{
+        unread: number;
+        unopened: boolean;
+        hackerId: string;
+        ticketId: string;
+        keyHash: string;
+        email: string;
+        subject: string;
+        details: string;
+        screenshotUrl?: string;
+        status: string;
+        openedAt?: Date;
+        remindedAt?: Date;
         _id: import("mongoose").Types.ObjectId;
-    } & {
         __v: number;
-    } & {
-        id: string;
-    })[], import("mongoose").Document<unknown, {}, Complaint, {}, import("mongoose").DefaultSchemaOptions> & Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    } & {
-        id: string;
-    }, {}, Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    }, "find", {}, Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    }>;
+    }[]>;
+    unread(): Promise<{
+        ticketId: string;
+        subject: string;
+        count: number;
+    }[]>;
     setStatus(ticketId: string, status: string): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Complaint, {}, import("mongoose").DefaultSchemaOptions> & Complaint & {
         _id: import("mongoose").Types.ObjectId;
     } & {
@@ -81,9 +81,5 @@ export declare class ComplaintsService {
     } & {
         __v: number;
     }>;
-    unread(): Promise<{
-        ticketId: string;
-        subject: string;
-        count: number;
-    }[]>;
+    private unreadCounts;
 }

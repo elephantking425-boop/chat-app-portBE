@@ -32,8 +32,18 @@ export class ComplaintsService {
     return { ticketId, key, emailed };
   }
 
-  findAll() {
-    return this.complaints.find().sort({ createdAt: -1 });
+   async findAll() {
+    const counts = await this.unreadCounts();
+    const list = await this.complaints.find().sort({ createdAt: -1 }).lean();
+    return list.map((c) => ({ ...c, unread: counts.get(c.ticketId) || 0, unopened: !c.openedAt }));
+  }
+
+  async unread() {
+    const counts = await this.unreadCounts();
+    const unopened = await this.complaints.distinct('ticketId', { openedAt: null });
+    const ids = [...new Set([...counts.keys(), ...unopened])];
+    const found = await this.complaints.find({ ticketId: { $in: ids } }).select('ticketId subject');
+    return found.map((c) => ({ ticketId: c.ticketId, subject: c.subject, count: counts.get(c.ticketId) || 1 }));
   }
 
   setStatus(ticketId: string, status: string) {
@@ -44,15 +54,12 @@ export class ComplaintsService {
     return this.complaints.findOne({ ticketId });
   }
 
-   async unread() {
+   private async unreadCounts() {
     const groups = await this.messages.aggregate([
       { $match: { sender: 'visitor', readAt: null } },
       { $group: { _id: '$ticketId', count: { $sum: 1 } } },
     ]);
-    const counts = new Map<string, number>(groups.map((g) => [g._id, g.count]));
-    const unopened = await this.complaints.distinct('ticketId', { openedAt: null });
-    const ids = [...new Set([...counts.keys(), ...unopened])];
-    const found = await this.complaints.find({ ticketId: { $in: ids } }).select('ticketId subject');
-    return found.map((c) => ({ ticketId: c.ticketId, subject: c.subject, count: counts.get(c.ticketId) || 1 }));
+    return new Map<string, number>(groups.map((g) => [g._id, g.count]));
   }
+
 }

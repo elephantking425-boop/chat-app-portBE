@@ -68,8 +68,10 @@ let ChatGateway = class ChatGateway {
     }
     async read(socket, body) {
         const id = this.room(socket, body?.ticketId);
-        if (id)
-            await this.chat.markRead(id, socket.data.sender);
+        if (!id)
+            return;
+        await this.chat.markRead(id, socket.data.sender);
+        this.server.to(id).emit('seen', { by: socket.data.sender });
     }
 };
 exports.ChatGateway = ChatGateway;

@@ -42,8 +42,17 @@ let ComplaintsService = class ComplaintsService {
         const emailed = await this.mail.send(data.email, `Your complaint ${ticketId}: private chat link`, `Hello,\n\nWe received your complaint "${data.subject}".\n\nUse this private link to chat with us and to come back later:\n${link}\n\nKeep this email. Anyone with the link can read your chat, so do not share it.\nNever send passwords or seed phrases in the chat.\n\nTicket: ${ticketId}`);
         return { ticketId, key, emailed };
     }
-    findAll() {
-        return this.complaints.find().sort({ createdAt: -1 });
+    async findAll() {
+        const counts = await this.unreadCounts();
+        const list = await this.complaints.find().sort({ createdAt: -1 }).lean();
+        return list.map((c) => ({ ...c, unread: counts.get(c.ticketId) || 0, unopened: !c.openedAt }));
+    }
+    async unread() {
+        const counts = await this.unreadCounts();
+        const unopened = await this.complaints.distinct('ticketId', { openedAt: null });
+        const ids = [...new Set([...counts.keys(), ...unopened])];
+        const found = await this.complaints.find({ ticketId: { $in: ids } }).select('ticketId subject');
+        return found.map((c) => ({ ticketId: c.ticketId, subject: c.subject, count: counts.get(c.ticketId) || 1 }));
     }
     setStatus(ticketId, status) {
         return this.complaints.findOneAndUpdate({ ticketId }, { status }, { new: true });
@@ -51,16 +60,12 @@ let ComplaintsService = class ComplaintsService {
     findOne(ticketId) {
         return this.complaints.findOne({ ticketId });
     }
-    async unread() {
+    async unreadCounts() {
         const groups = await this.messages.aggregate([
             { $match: { sender: 'visitor', readAt: null } },
             { $group: { _id: '$ticketId', count: { $sum: 1 } } },
         ]);
-        const counts = new Map(groups.map((g) => [g._id, g.count]));
-        const unopened = await this.complaints.distinct('ticketId', { openedAt: null });
-        const ids = [...new Set([...counts.keys(), ...unopened])];
-        const found = await this.complaints.find({ ticketId: { $in: ids } }).select('ticketId subject');
-        return found.map((c) => ({ ticketId: c.ticketId, subject: c.subject, count: counts.get(c.ticketId) || 1 }));
+        return new Map(groups.map((g) => [g._id, g.count]));
     }
 };
 exports.ComplaintsService = ComplaintsService;

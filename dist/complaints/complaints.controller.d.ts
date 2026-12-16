@@ -15,27 +15,22 @@ export declare class ComplaintsController {
         key: string;
         emailed: boolean;
     }>;
-    findAll(): import("mongoose").Query<(import("mongoose").Document<unknown, {}, import("../schemas").Complaint, {}, import("mongoose").DefaultSchemaOptions> & import("../schemas").Complaint & {
+    findAll(): Promise<{
+        unread: number;
+        unopened: boolean;
+        hackerId: string;
+        ticketId: string;
+        keyHash: string;
+        email: string;
+        subject: string;
+        details: string;
+        screenshotUrl?: string;
+        status: string;
+        openedAt?: Date;
+        remindedAt?: Date;
         _id: import("mongoose").Types.ObjectId;
-    } & {
         __v: number;
-    } & {
-        id: string;
-    })[], import("mongoose").Document<unknown, {}, import("../schemas").Complaint, {}, import("mongoose").DefaultSchemaOptions> & import("../schemas").Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    } & {
-        id: string;
-    }, {}, import("../schemas").Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    }, "find", {}, import("../schemas").Complaint & {
-        _id: import("mongoose").Types.ObjectId;
-    } & {
-        __v: number;
-    }>;
+    }[]>;
     unread(): Promise<{
         ticketId: string;
         subject: string;

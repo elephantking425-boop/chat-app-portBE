@@ -52,10 +52,12 @@ export class ChatGateway implements OnGatewayInit {
     const message = await this.chat.save(id, socket.data.sender, text);
     this.server.to(id).emit('message', message);
   }
-  @SubscribeMessage('read')
+    @SubscribeMessage('read')
   async read(@ConnectedSocket() socket: Socket, @MessageBody() body: any) {
     const id = this.room(socket, body?.ticketId);
-    if (id) await this.chat.markRead(id, socket.data.sender);
+    if (!id) return;
+    await this.chat.markRead(id, socket.data.sender);
+    this.server.to(id).emit('seen', { by: socket.data.sender });
   }
 
 }
