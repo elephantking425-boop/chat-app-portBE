@@ -13,6 +13,7 @@ import { ComplaintsModule } from './complaints/complaints.module';
 import { ChatModule } from './chat/chat.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { RemindersModule } from './reminders.module';
+import { CertificationsModule } from './certifications/certifications.module';
 
 @Module({
   imports: [
@@ -29,7 +30,8 @@ import { RemindersModule } from './reminders.module';
     ReviewsModule,
     ComplaintsModule,
     ChatModule,
+    CertificationsModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
-export class AppModule {}
+export class AppModule {}    

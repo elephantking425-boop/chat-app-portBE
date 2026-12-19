@@ -6,9 +6,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UploadsService = exports.imageOptions = void 0;
+exports.UploadsService = exports.imageOptions = exports.documentOptions = void 0;
 const common_1 = require("@nestjs/common");
 const cloudinary_1 = require("cloudinary");
+const crypto_1 = require("crypto");
+exports.documentOptions = {
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (_req, file, cb) => file.mimetype === 'application/pdf' ? cb(null, true) : cb(new common_1.BadRequestException('PDF only'), false),
+};
 exports.imageOptions = {
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: (_req, file, cb) => /^image\/(png|jpe?g|webp)$/.test(file.mimetype)
@@ -25,6 +30,18 @@ let UploadsService = class UploadsService {
         return new Promise((resolve, reject) => {
             cloudinary_1.v2.uploader
                 .upload_stream({ folder, type }, (err, result) => (result ? resolve(result.secure_url) : reject(err)))
+                .end(file.buffer);
+        });
+    }
+    uploadDocument(file) {
+        cloudinary_1.v2.config({
+            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+            api_key: process.env.CLOUDINARY_API_KEY,
+            api_secret: process.env.CLOUDINARY_API_SECRET,
+        });
+        return new Promise((resolve, reject) => {
+            cloudinary_1.v2.uploader
+                .upload_stream({ resource_type: 'raw', public_id: `documents/${(0, crypto_1.randomBytes)(8).toString('hex')}.pdf` }, (err, result) => (result ? resolve(result.secure_url) : reject(err)))
                 .end(file.buffer);
         });
     }

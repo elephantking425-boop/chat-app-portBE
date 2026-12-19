@@ -11,7 +11,7 @@ export class Site {
 @Schema({ timestamps: true })
 export class Item {
   @Prop({ default: 'main', index: true }) hackerId!: string;
-  @Prop({ required: true, enum: ['experience', 'case', 'review'] }) type!: string;
+  @Prop({ required: true, enum: ['experience', 'case', 'review', 'certification'] }) type!: string;
   @Prop({ required: true }) title!: string;
   @Prop() description?: string;
   @Prop({ min: 1, max: 5 }) rating?: number;
@@ -19,6 +19,8 @@ export class Item {
   @Prop() date?: Date;
   @Prop() details?: string;
   @Prop({ default: true }) approved!: boolean;
+  @Prop() link?: string;
+  @Prop() fileUrl?: string;
 }
 
 @Schema({ timestamps: true })

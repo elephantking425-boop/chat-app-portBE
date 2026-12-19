@@ -47,6 +47,8 @@ let Item = class Item {
     date;
     details;
     approved;
+    link;
+    fileUrl;
 };
 exports.Item = Item;
 __decorate([
@@ -54,7 +56,7 @@ __decorate([
     __metadata("design:type", String)
 ], Item.prototype, "hackerId", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({ required: true, enum: ['experience', 'case', 'review'] }),
+    (0, mongoose_1.Prop)({ required: true, enum: ['experience', 'case', 'review', 'certification'] }),
     __metadata("design:type", String)
 ], Item.prototype, "type", void 0);
 __decorate([
@@ -85,6 +87,14 @@ __decorate([
     (0, mongoose_1.Prop)({ default: true }),
     __metadata("design:type", Boolean)
 ], Item.prototype, "approved", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Item.prototype, "link", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Item.prototype, "fileUrl", void 0);
 exports.Item = Item = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Item);

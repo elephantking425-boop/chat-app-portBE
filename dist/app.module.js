@@ -22,6 +22,7 @@ const complaints_module_1 = require("./complaints/complaints.module");
 const chat_module_1 = require("./chat/chat.module");
 const schedule_1 = require("@nestjs/schedule");
 const reminders_module_1 = require("./reminders.module");
+const certifications_module_1 = require("./certifications/certifications.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -41,6 +42,7 @@ exports.AppModule = AppModule = __decorate([
             reviews_module_1.ReviewsModule,
             complaints_module_1.ComplaintsModule,
             chat_module_1.ChatModule,
+            certifications_module_1.CertificationsModule,
         ],
         providers: [{ provide: core_1.APP_GUARD, useClass: throttler_1.ThrottlerGuard }],
     })

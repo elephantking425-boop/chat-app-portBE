@@ -18,6 +18,8 @@ class ItemDto {
     imageUrl;
     date;
     details;
+    link;
+    fileUrl;
 }
 exports.ItemDto = ItemDto;
 __decorate([
@@ -52,6 +54,16 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], ItemDto.prototype, "details", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUrl)(),
+    __metadata("design:type", String)
+], ItemDto.prototype, "link", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], ItemDto.prototype, "fileUrl", void 0);
 class ItemsService {
     model;
     type;

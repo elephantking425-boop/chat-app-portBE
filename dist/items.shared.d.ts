@@ -7,6 +7,8 @@ export declare class ItemDto {
     imageUrl?: string;
     date?: string;
     details?: string;
+    link?: string;
+    fileUrl?: string;
 }
 export declare class ItemsService {
     private model;

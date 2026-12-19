@@ -14,6 +14,8 @@ export declare class Item {
     date?: Date;
     details?: string;
     approved: boolean;
+    link?: string;
+    fileUrl?: string;
 }
 export declare class Complaint {
     hackerId: string;

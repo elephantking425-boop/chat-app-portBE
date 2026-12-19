@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, IsDateString} from 'class-validator';
+import { IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, IsDateString, IsUrl} from 'class-validator';
 import { Model } from 'mongoose';
 import { Item } from './schemas';
 
@@ -9,6 +9,8 @@ export class ItemDto {
   @IsOptional() @IsString() imageUrl?: string;
   @IsOptional() @IsDateString() date?: string;
   @IsOptional() @IsString() details?: string;
+    @IsOptional() @IsUrl() link?: string;
+  @IsOptional() @IsString() fileUrl?: string;
 }
 
 export class ItemsService {

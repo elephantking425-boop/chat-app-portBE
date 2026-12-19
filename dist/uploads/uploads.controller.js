@@ -27,6 +27,11 @@ let UploadsController = class UploadsController {
             throw new common_1.BadRequestException('No image');
         return { url: await this.uploads.upload(file, 'portfolio') };
     }
+    async document(file) {
+        if (!file)
+            throw new common_1.BadRequestException('No file');
+        return { url: await this.uploads.uploadDocument(file) };
+    }
 };
 exports.UploadsController = UploadsController;
 __decorate([
@@ -38,6 +43,15 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], UploadsController.prototype, "upload", null);
+__decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    (0, common_1.Post)('document'),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file', uploads_service_1.documentOptions)),
+    __param(0, (0, common_1.UploadedFile)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], UploadsController.prototype, "document", null);
 exports.UploadsController = UploadsController = __decorate([
     (0, common_1.Controller)('uploads'),
     __metadata("design:paramtypes", [uploads_service_1.UploadsService])
