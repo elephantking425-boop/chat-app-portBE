@@ -43,10 +43,11 @@ __decorate([
     (0, class_validator_1.MinLength)(8),
     __metadata("design:type", String)
 ], PasswordDto.prototype, "next", void 0);
-const cookie = () => {
-    const prod = process.env.NODE_ENV === 'production';
-    return { httpOnly: true, secure: prod, sameSite: prod ? 'none' : 'lax' };
-};
+const cookie = () => ({
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+});
 let AuthController = class AuthController {
     auth;
     constructor(auth) {
@@ -66,6 +67,9 @@ let AuthController = class AuthController {
     }
     me() {
         return { role: 'admin' };
+    }
+    socketToken() {
+        return { token: this.auth.socketToken() };
     }
 };
 exports.AuthController = AuthController;
@@ -101,6 +105,13 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "me", null);
+__decorate([
+    (0, common_1.UseGuards)(admin_guard_1.AdminGuard),
+    (0, common_1.Get)('socket-token'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "socketToken", null);
 exports.AuthController = AuthController = __decorate([
     (0, common_1.Controller)('auth'),
     __metadata("design:paramtypes", [auth_service_1.AuthService])

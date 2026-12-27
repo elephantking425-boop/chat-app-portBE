@@ -27,15 +27,14 @@ let ChatGateway = class ChatGateway {
     }
     afterInit(server) {
         server.use(async (socket, next) => {
-            const { ticketId, key } = socket.handshake.auth;
+            const { ticketId, key, token } = socket.handshake.auth;
             if (typeof ticketId === 'string' && typeof key === 'string') {
                 if (await this.chat.canAccess(ticketId, key)) {
                     socket.data = { sender: 'visitor', ticketId };
                     return next();
                 }
             }
-            else {
-                const token = /(?:^|; )admin_token=([^;]+)/.exec(socket.handshake.headers.cookie || '')?.[1];
+            else if (typeof token === 'string') {
                 try {
                     this.jwt.verify(token, { secret: process.env.JWT_SECRET });
                     socket.data = { sender: 'admin' };

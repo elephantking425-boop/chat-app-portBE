@@ -15,10 +15,11 @@ class PasswordDto {
   @IsString() @MinLength(8) next!: string;
 }
 
-const cookie = () => {
-  const prod = process.env.NODE_ENV === 'production';
-  return { httpOnly: true, secure: prod, sameSite: prod ? ('none' as const) : ('lax' as const) };
-};
+const cookie = () => ({
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: process.env.NODE_ENV === 'production',
+});
 
 @Controller('auth')
 export class AuthController {
@@ -51,4 +52,10 @@ export class AuthController {
   me() {
     return { role: 'admin' };
   }
+  @UseGuards(AdminGuard)
+  @Get('socket-token')
+  socketToken() {
+    return { token: this.auth.socketToken() };
+  }
+
 }

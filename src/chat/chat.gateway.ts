@@ -10,18 +10,17 @@ export class ChatGateway implements OnGatewayInit {
   constructor(private chat: ChatService, private jwt: JwtService) {}
 
   // visitor: ticketId + key. admin: login cookie.
-  afterInit(server: Server) {
+   afterInit(server: Server) {
     server.use(async (socket, next) => {
-      const { ticketId, key } = socket.handshake.auth;
+      const { ticketId, key, token } = socket.handshake.auth;
       if (typeof ticketId === 'string' && typeof key === 'string') {
         if (await this.chat.canAccess(ticketId, key)) {
           socket.data = { sender: 'visitor', ticketId };
           return next();
         }
-      } else {
-        const token = /(?:^|; )admin_token=([^;]+)/.exec(socket.handshake.headers.cookie || '')?.[1];
+      } else if (typeof token === 'string') {
         try {
-          this.jwt.verify(token!, { secret: process.env.JWT_SECRET });
+          this.jwt.verify(token, { secret: process.env.JWT_SECRET });
           socket.data = { sender: 'admin' };
           return next();
         } catch {}

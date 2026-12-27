@@ -10,4 +10,5 @@ export declare class AuthService {
     changePassword(current: string, next: string): Promise<{
         ok: boolean;
     }>;
+    socketToken(): string;
 }

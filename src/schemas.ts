@@ -48,7 +48,7 @@ export class Message {
   @Prop() remindedAt?: Date;
 }
 
-@Schema()
+@Schema()    
 export class Admin {
   @Prop({ required: true }) passwordHash!: string;
 }

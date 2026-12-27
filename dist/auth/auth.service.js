@@ -76,6 +76,9 @@ let AuthService = class AuthService {
         await this.admins.updateOne({}, { passwordHash }, { upsert: true });
         return { ok: true };
     }
+    socketToken() {
+        return this.jwt.sign({ role: 'admin' }, { secret: process.env.JWT_SECRET, expiresIn: '1h' });
+    }
 };
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([

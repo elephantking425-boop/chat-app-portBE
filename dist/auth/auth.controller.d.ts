@@ -23,5 +23,8 @@ export declare class AuthController {
     me(): {
         role: string;
     };
+    socketToken(): {
+        token: string;
+    };
 }
 export {};
